@@ -50,7 +50,7 @@ export class Crew {
   }
   board() { for (const m of this.m) if (m.task === 'follow' || m.task === 'idle') { m.task = 'ride'; m.root.visible = false; this.stopHose(m); } }
   recallAll() { for (const m of this.m) { this.stopHose(m); m.carry?.drop(m.x, m.z, m.y, m.floor); m.carry = null; m.task = 'ride'; m.root.visible = false; } }
-  say(m, txt, kind = '') { this.g.toast(`📻 ${m.name} : ${txt}`, kind); }
+  say(m, txt, kind = '') { this.g.toast(`${m.name} : ${txt}`, kind); }
 
   order(n) {
     const g = this.g, b = g.mission.building, out = this.m.filter((m) => m.task !== 'ride');

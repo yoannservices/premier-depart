@@ -1,4 +1,6 @@
-# Pompiers 18
+# Premier Départ
+
+(ancien nom : Pompiers 18)
 
 Jeu de sapeur-pompier français, version 3. Tu es chef d'agrès au centre de secours.
 1. Quand l'alerte 18 tombe, tu montes dans le FPT et tu pars avec la sirène deux-tons.
@@ -86,10 +88,10 @@ Menu (Échap) → onglet **Graphismes** :
 Les modules ES exigent un serveur HTTP. Depuis `web/` :
 
 ```bash
-python -m http.server 8765
+npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis ouvrir http://localhost:8765/loisirs/pompiers-18/
+puis http://localhost:5180/loisirs/pompiers-18/
 
 Après une mise à jour du jeu, faire **Ctrl + Maj + R** une fois. Sinon, le navigateur peut garder d'anciens modules en cache, et le jeu reste bloqué sur l'écran de chargement sans erreur visible.
 
@@ -153,6 +155,8 @@ Rien n'est en attente pour l'instant.
 ## Fiche technique
 
 Résumé de ce que fait le code, tenu à jour à chaque modification : le lire suffit pour vérifier une information sans relire tout le jeu.
+
+- **DA** (passe 2, « salle d'alerte de nuit ») : fond = scène 3D assombrie (dégradé, `#menu` dans `style.css`). Un seul objet, le registre de garde (papier réglé) : titre, Jouer, les 4 départs (`homeView`, `DOORS` dans `src/ui/Menu.js`), puis Matériel, Carrière, Conseils, Réglages. Pause, réglages, matériel et carrière sont des pages du même registre (`pauseView`, `sheet`). Récepteur d'alerte et ticket (`alertView`) épurés. Rouge sourd en accent seulement. Polices Barlow Condensed et Barlow (`index.html`). Le compte rendu (`showResult`, `src/ui/Hud.js`) masque la flèche de guidage. Pas d'illustration ni d'image.
 
 - **Camions** : FPT = `npc/veh-fire_truck.glb`, VSAV = `npc/veh-ambulance.glb` (`src/truck/Truck.js`). Ne pas les remplacer : Yoann a refusé les .glb ajoutés le 06/11.
 - **Caméras (C, `src/camera.js`)** : Vue poursuite, Vue éloignée, Vue cabine. Cabine (`src/truck/Cockpit.js`) : œil et tableau de bord réglables par camion (`eye`, `panel` dans la fiche du camion ; VSAV : œil (0,5 ; 1,6 ; 2,6), tableau (−0,3 ; 0,55)). Près de la caserne, la caméra poursuite avance vers le camion tant qu'elle serait dans le bâtiment (`City.camBlocks`, `rig.blocks`).

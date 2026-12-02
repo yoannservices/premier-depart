@@ -25,8 +25,11 @@ export const levelName = () => (Q.mode === 'auto' ? 'auto' : Q.mode);
 export const levelKey = () => (Q.mode === 'auto' ? Q.auto : Q.mode);
 export function get(opt) { return opt in GFX.custom ? GFX.custom[opt] : PRESETS[levelKey()][opt]; }
 export function setOption(opt, v) { GFX.custom[opt] = v; save(); }
-export function setLevel(mode) { Q.mode = mode; if (mode === 'bas') Q.shadows = false; else if (mode === 'haut') Q.shadows = true; GFX.custom = {}; saveQ(); save(); }   // Bas coupe les ombres (≈ 175 appels de dessin et 0,9 M triangles de moins)
-export function setShared(k, v) { Q[k] = v; saveQ(); }
+// Bas coupe les ombres (≈ 175 appels de dessin et 0,9 M triangles de moins)
+export function setLevel(mode) { Q.mode = mode; if (mode === 'bas') Q.shadows = false; else if (mode === 'haut') Q.shadows = true; GFX.custom = {}; saveQ(); save(); emit(); }
+export function setShared(k, v) { Q[k] = v; saveQ(); emit(); }
+// même événement que le panneau Réglages commun : les autres modules (perf.js, guidage) réagissent
+const emit = () => dispatchEvent(new CustomEvent('gamesettings', { detail: { ...Q } }));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(GFX.custom)); } catch { /* ignore */ } };
 const saveQ = saveShared; // même sauvegarde que le panneau Réglages commun (assets/quality.js)
 export { Q, LEVELS, level };

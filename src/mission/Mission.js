@@ -61,7 +61,7 @@ export class Mission {
 
   alert() {
     this.clearVictims(); this.g.crew.recallAll();
-    const r = Math.random(); this.type = r < 0.3 ? 'sap' : r < 0.55 ? 'immeuble' : 'feu';
+    const r = Math.random(); this.type = this.pref ?? (r < 0.3 ? 'sap' : r < 0.55 ? 'immeuble' : 'feu'); this.pref = null;   // pref : type choisi à la porte de la caserne
     this.state = 'alerte'; this.t = 0; this.fines = 0; this.used0 = this.g.truck.water.used; this.bilanT = 0;
     if (this.type === 'immeuble') {
       this.lot = IMMEUBLE_LOTS[Math.floor(Math.random() * IMMEUBLE_LOTS.length)]; this.bld = this.g.immeubles[this.lot.k];
@@ -83,7 +83,7 @@ export class Mission {
       this.cause = SAP[Math.floor(Math.random() * SAP.length)];
       this.victims.push(new Victim(this.g.scene, { x: this.lot.x, z: this.lot.z, condition: CONDITIONS[2 + Math.floor(Math.random() * 3)] }));
     }
-    this.g.audio.alarm(); this.g.toast(`🚨 Alerte 18 : ${this.lot.address}`, 'bad');
+    this.g.audio.alarm(); this.g.toast(`Alerte 18 : ${this.lot.address}`, 'bad');
   }
 
   // le SAMU arrive avec l'ambulance quand des victimes sont signalées dans un feu
@@ -91,13 +91,13 @@ export class Mission {
     if (this.ambPos || !this.victims.length || !this.fire) return;
     this.ambPos = { x: this.lot.park.x - 14, z: this.lot.park.z };
     this.amb.position.set(this.ambPos.x, 0.02, this.ambPos.z); this.amb.rotation.y = -Math.PI / 2; this.amb.visible = true;
-    this.g.toast('🚑 Le SAMU est sur place : amène les victimes près de l\'ambulance.', 'ok');
+    this.g.toast('Le SAMU est sur place : amène les victimes près de l\'ambulance.', 'ok');
   }
   // victime posée : sauvée si près de l'ambulance (feu) ; renvoie vrai si sauvée
   trySave(v, who = 'Tu', radius = 8) {
     if (v.state !== 'waiting' || !this.fire || !this.ambPos) return false;
     if (Math.hypot(v.x - this.ambPos.x, v.z - this.ambPos.z) > radius) return false;
-    v.save(); this.g.toast(`✅ ${who === 'Tu' ? 'Victime' : `${who} :`} confiée au SAMU (${Math.round(v.hp)} % de santé)`, 'ok'); this.g.audio.chime();
+    v.save(); this.g.toast(`${who === 'Tu' ? 'Victime' : `${who} :`} confiée au SAMU (${Math.round(v.hp)} % de santé)`, 'ok'); this.g.audio.chime();
     return true;
   }
 
@@ -115,7 +115,7 @@ export class Mission {
         const id = b.roomAt(v.x, v.z, v.floor), r = b.sim.rooms[id];
         v.hurt(dt, r.smoke, r.T * 0.8);
       } else if (this.type === 'sap' && active && this.state !== 'transport') v.hurt(dt, 0, 20);
-      if (v.state === 'dead' && !v.reported) { v.reported = true; g.toast('✖ Une victime est décédée', 'bad'); }
+      if (v.state === 'dead' && !v.reported) { v.reported = true; g.toast('Une victime est décédée', 'bad'); }
     }
     const near = (p, d) => Math.hypot(veh.x - p.x, veh.z - p.z) < d && Math.abs(veh.speed) < 1;
     const onFoot = (p, d) => !g.driving && Math.hypot(g.player.x - p.x, g.player.z - p.z) < d;
@@ -128,7 +128,7 @@ export class Mission {
         else if (this.victims[0].state === 'dead') this.finish();
         break;
       case 'transport':
-        if (g.driving === g.vsav && near(HOSPITAL.drop, 18)) { this.victims[0].save(); g.toast('🏥 Victime confiée aux urgences', 'ok'); this.finish(); }
+        if (g.driving === g.vsav && near(HOSPITAL.drop, 18)) { this.victims[0].save(); g.toast('Victime confiée aux urgences', 'ok'); this.finish(); }
         break;
       case 'retour':
         if (Math.hypot(g.truck.phys.x - CASERNE.x, g.truck.phys.z - CASERNE.z - 20) < 40 && Math.hypot(g.vsav.phys.x - CASERNE.x, g.vsav.phys.z - CASERNE.z - 20) < 40) {
@@ -150,7 +150,7 @@ export class Mission {
     const v = this.victims[0];
     if (!holding) { this.bilanT = 0; return 0; }
     this.bilanT += dt;
-    if (this.bilanT >= 3 && !v.checked) { v.checked = true; this.g.toast(`🩺 Bilan transmis au SAMU : ${v.condition}. Transport aux urgences.`, 'ok'); }
+    if (this.bilanT >= 3 && !v.checked) { v.checked = true; this.g.toast(`Bilan transmis au SAMU : ${v.condition}. Transport aux urgences.`, 'ok'); }
     return Math.min(1, this.bilanT / 3);
   }
   loadVsav() { const v = this.victims[0]; v.save(); v.state = 'saved'; this.state = 'transport'; this.g.toast('Victime chargée dans le VSAV : direction les urgences.', 'ok'); }

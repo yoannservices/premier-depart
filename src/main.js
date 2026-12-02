@@ -1,4 +1,4 @@
-// Pompiers 18 : boucle de jeu. Ville et circulation reprises de bus-city-simulator ; FPT, VSAV, maison en feu, lance, ARI,
+// Premier Départ (ancien nom : Pompiers 18) : boucle de jeu. Ville et circulation reprises de bus-city-simulator ; FPT, VSAV, maison en feu, lance, ARI,
 // victimes, équipiers IA, carrière et réglages graphiques propres au jeu.
 import * as THREE from 'three';
 import { patch } from '../../../assets/perf.js';
