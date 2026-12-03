@@ -7,7 +7,7 @@ Jeu de sapeur-pompier français, version 3. Tu es chef d'agrès au centre de sec
 2. Sur place, tu établis une lance depuis l'arrière du camion.
 3. Tu entres dans la maison avec ton ARI et tu éteins le feu pièce par pièce.
 
-Three.js r186 par import map, modules ES, sans build ni npm. Rendu : tonalité ACES, reflets d'environnement (RoomEnvironment), ciel en dégradé, textures de maisons dessinées au canvas (enduit, tuiles, parquet, carrelage), volets, braises et fumée sortant des fenêtres éclatées. La ville en grille, les feux tricolores, le trafic, le cycle jour/nuit et la base audio sont **copiés** de `bus-city-simulator` (copiés et non importés, pour que le dépôt du jeu reste autonome).
+Three.js r186 par import map, modules ES, sans build ni npm. Rendu : tonalité ACES, reflets d'environnement (RoomEnvironment), ciel en dégradé, textures de maisons dessinées au canvas (enduit, tuiles, parquet, carrelage), volets, braises et fumée sortant des fenêtres éclatées. La ville en grille, les feux tricolores, le trafic, le cycle jour/nuit et la base audio sont **copiés** de `terminus` (copiés et non importés, pour que le dépôt du jeu reste autonome).
 
 ## Ce qu'on y fait
 
@@ -91,7 +91,7 @@ Les modules ES exigent un serveur HTTP. Depuis `web/` :
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/pompiers-18/
+puis http://localhost:5180/loisirs/premier-depart/
 
 Après une mise à jour du jeu, faire **Ctrl + Maj + R** une fois. Sinon, le navigateur peut garder d'anciens modules en cache, et le jeu reste bloqué sur l'écran de chargement sans erreur visible.
 
