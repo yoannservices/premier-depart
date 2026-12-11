@@ -190,3 +190,8 @@ html #game-loader .gl-error { border-color: var(--accent); color: var(--paper); 
 .reg,.cr,.bon{--ink:#ece7e2;--paper:#17141a;--paper-2:#221e25;--rule:#302a33;--muted:#a49c9f;border-radius:16px;background-color:var(--paper);background-image:none}
 .reg kbd,.cr kbd{background:#221e25}.reg-head{border-bottom-width:1px}
 html.ui-mini .ui-bar,html.ui-mini .ui-menu{--ink:#ece7e2;--paper:#17141a}
+
+/* ---------- 2026-12-11 : affichage en jeu allégé ---------- */
+#topbar,#mission,#gps,#side,#crew{background:rgba(10,12,16,.55)!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px}
+#side{transform:scale(.78);transform-origin:left bottom;opacity:.85}
+#crew{transform:scale(.78);transform-origin:right bottom;opacity:.85}
