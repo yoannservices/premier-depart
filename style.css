@@ -184,3 +184,9 @@ html #game-loader .gl-bar i { background: var(--accent); box-shadow: none; }
 html #game-loader .gl-error { border-color: var(--accent); color: var(--paper); }
 
 #gps #arrow { display: none; } /* la flèche est celle, commune, de assets/quality.js (haut de l'écran) */
+
+/* ---------- 2026-12-11 : sombre, calme, élégant ---------- */
+:root{--accent:#a55a4c;--accent-2:#8c4a3f}
+.reg,.cr,.bon{--ink:#ece7e2;--paper:#17141a;--paper-2:#221e25;--rule:#302a33;--muted:#a49c9f;border-radius:16px;background-color:var(--paper);background-image:none}
+.reg kbd,.cr kbd{background:#221e25}.reg-head{border-bottom-width:1px}
+html.ui-mini .ui-bar,html.ui-mini .ui-menu{--ink:#ece7e2;--paper:#17141a}

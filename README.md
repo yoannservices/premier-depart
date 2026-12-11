@@ -1,4 +1,4 @@
-# Premier Départ
+# Pompier – Premier Départ
 
 (ancien nom : Pompiers 18)
 
@@ -91,7 +91,7 @@ Les modules ES exigent un serveur HTTP. Depuis `web/` :
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/premier-depart/
+puis http://localhost:5180/loisirs/pompier-premier-depart/
 
 Après une mise à jour du jeu, faire **Ctrl + Maj + R** une fois. Sinon, le navigateur peut garder d'anciens modules en cache, et le jeu reste bloqué sur l'écran de chargement sans erreur visible.
 
@@ -164,3 +164,7 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 - **Eau des lances** (`src/fire/Effects.js`) : gouttes en `PointsMaterial` taille 0,18, opacité 0,85. Jets et trafic instancié ont `frustumCulled = false` : `assets/quality.js` ne les coupe plus à distance (avant le 12/11/2026, ils disparaissaient loin de l'origine de la carte).
 - **Personnages** : `proportional_low_poly_man__free_download.glb` (équipiers habillés en pompier, victimes).
 - **Sauvegarde** : `pompiers18.save.v1`, graphismes `pompiers18.gfx.v1`.
+
+
+## Interface (2026-12-11)
+Thème sombre et calme (bloc daté à la fin de la feuille de style).

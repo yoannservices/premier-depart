@@ -94,7 +94,7 @@ export class Menu {
 
   homeView() {
     return `<main class="reg">
-      <header class="reg-head"><span>Registre de garde</span><h1>${TITLE}</h1></header>
+      <header class="reg-head"><span>Registre de garde</span><h1><small class="genre" style="display:block;font-size:max(14px,.32em);letter-spacing:.04em;line-height:1.6">Pompier</small>${TITLE}</h1></header>
       <div class="reg-body">
         <button class="primary" data-act="jouer">Jouer</button>
         <h2 class="sec">Départ</h2>
@@ -107,7 +107,7 @@ export class Menu {
 
   pauseView() {
     return `<main class="reg">
-      <header class="reg-head"><span>Pause</span><h1>${TITLE}</h1></header>
+      <header class="reg-head"><span>Pause</span><h1><small class="genre" style="display:block;font-size:max(14px,.32em);letter-spacing:.04em;line-height:1.6">Pompier</small>${TITLE}</h1></header>
       <div class="reg-body">
         <button class="primary" data-act="resume">Retour à l'intervention</button>
         <h2 class="sec">Pages</h2>
